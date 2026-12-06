@@ -1,0 +1,41 @@
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById('user').value.trim();
+  const password = document.getElementById('pass').value;
+  const btn = document.getElementById('btnLogin');
+
+  btn.innerText = "Verifying...";
+  btn.disabled = true;
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      alert(error.message || "Login failed.");
+      return;
+    }
+
+    // Fetch the user's username from the profiles table
+    const { data: profile } = await supabaseClient
+      .from('profiles')
+      .select('username')
+      .eq('id', data.user.id)
+      .single();
+
+    sessionStorage.setItem("taxflow_user", JSON.stringify({
+      userId: data.user.id,
+      username: profile ? profile.username : email
+    }));
+
+    window.location.href = 'main.html';
+  } catch (err) {
+    alert("Connection error: " + err.message);
+  } finally {
+    btn.innerText = "Login";
+    btn.disabled = false;
+  }
+});
