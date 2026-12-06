@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaxFlow - Main Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand">
+      <div class="logo">₱</div>
+      <div>
+        <h2>TaxFlow</h2>
+        <p id="userGreeting">Dashboard</p>
+      </div>
+    </div>
+    <div>
+      <a href="#" onclick="logout()" class="btn-secondary" style="text-decoration: none;">Logout</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="main-dashboard-grid">
+      <a href="expenses.html" class="nav-card">
+        <div class="card-icon red-icon">▼</div>
+        <h3>Expenses Record</h3>
+        <p>Record and monitor outgoings and business expenses.</p>
+      </a>
+
+      <a href="sales.html" class="nav-card">
+        <div class="card-icon green-icon">▲</div>
+        <h3>Sales Record</h3>
+        <p>Record and monitor sales, fees, and invoice revenues.</p>
+      </a>
+
+      <a href="all-records.html" class="nav-card">
+        <div class="card-icon purple-icon">📊</div>
+        <h3>All Records</h3>
+        <p>Side-by-side ledger with automatic tax computation.</p>
+      </a>
+    </div>
+  </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    const user = requireAuth();
+    if (user && user.username) {
+      document.getElementById('userGreeting').innerText = `Logged in as: ${user.username}`;
+    }
+  </script>
+</body>
+</html>
